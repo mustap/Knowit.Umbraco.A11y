@@ -1,0 +1,14 @@
+{
+  "id": "Knowit.Umbraco.A11y",
+  "name": "A11y — Accessibility for Umbraco",
+  "version": "0.1.0",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "name": "A11y Bundle",
+      "alias": "Knowit.Umbraco.A11y.Bundle",
+      "type": "bundle",
+      "js": "/App_Plugins/KnowitUmbracoA11y/knowit-umbraco-a11y.js"
+    }
+  ]
+}

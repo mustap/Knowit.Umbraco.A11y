@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Knowit.Umbraco.A11y.Core/Knowit.Umbraco.A11y.Core.csproj" />
+    <Project Path="src/Knowit.Umbraco.A11y/Knowit.Umbraco.A11y.csproj" />
+  </Folder>
+  <Folder Name="/test-site/">
+    <Project Path="test-site/Knowit.Umbraco.A11y.TestSite/Knowit.Umbraco.A11y.TestSite.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Knowit.Umbraco.A11y.Core.Tests/Knowit.Umbraco.A11y.Core.Tests.csproj" />
+    <Project Path="tests/Knowit.Umbraco.A11y.Tests/Knowit.Umbraco.A11y.Tests.csproj" />
+  </Folder>
+</Solution>

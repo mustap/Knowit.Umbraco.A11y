@@ -1,0 +1,34 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+*.user
+*.suo
+.vs/
+.idea/
+
+# .NET
+project.lock.json
+artifacts/
+*.nupkg
+
+# Node / Vite
+node_modules/
+dist/
+
+# RCL static web assets are build output of the Vite client — do not commit
+src/Knowit.Umbraco.A11y/wwwroot/App_Plugins/
+
+# Umbraco test-site runtime data (local dev only, never shipped)
+test-site/**/umbraco/Data/
+test-site/**/umbraco/Logs/
+test-site/**/appsettings.*.local.json
+test-site/**/*.sqlite.db
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+*.swp
+Thumbs.db

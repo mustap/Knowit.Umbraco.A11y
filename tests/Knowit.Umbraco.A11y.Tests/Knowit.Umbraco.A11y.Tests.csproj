@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="NSubstitute" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Knowit.Umbraco.A11y\Knowit.Umbraco.A11y.csproj" />
+    <!-- Direct reference because the package hides Core transitively (PrivateAssets=all). -->
+    <ProjectReference Include="..\..\src\Knowit.Umbraco.A11y.Core\Knowit.Umbraco.A11y.Core.csproj" />
+  </ItemGroup>
+
+</Project>

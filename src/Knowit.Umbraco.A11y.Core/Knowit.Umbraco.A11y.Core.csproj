@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- This project MUST NOT reference Umbraco. It is the dependency-free
+         accessibility rules engine, reusable from the publish gate, the
+         scheduled audit and CI (see ARCHITECTURE.md §1). -->
+    <RootNamespace>Knowit.Umbraco.A11y.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" />
+  </ItemGroup>
+
+</Project>

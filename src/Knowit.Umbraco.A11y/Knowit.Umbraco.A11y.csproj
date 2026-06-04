@@ -1,0 +1,85 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+  </PropertyGroup>
+
+  <!-- NuGet / Marketplace metadata (NFR-07) -->
+  <PropertyGroup>
+    <PackageId>Knowit.Umbraco.A11y</PackageId>
+    <Product>A11y — Accessibility for Umbraco</Product>
+    <Title>A11y — Accessibility for Umbraco</Title>
+    <Authors>Mustapha Benali</Authors>
+    <Description>Accessibility checker for the Umbraco backoffice: catches common editorial WCAG 2.1 AA defects at editing time, can gate publishing on severity, and produces site-wide audit evidence.</Description>
+    <PackageTags>umbraco umbraco-marketplace accessibility a11y wcag eaa</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Version>0.1.0</Version>
+    <PackageProjectUrl>https://github.com/mustap/Knowit.Umbraco.A11y</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/mustap/Knowit.Umbraco.A11y</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>See CHANGELOG.md.</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Findings/messages are user-facing strings; suppress missing XML-doc noise on public DTOs -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Central package management - versions live in /Directory.Packages.props -->
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Api.Common" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" />
+    <!-- Core's transitive dependency: declared here so it flows as a NuGet dependency,
+         since Core itself is bundled into this package (not published separately). -->
+    <PackageReference Include="AngleSharp" />
+    <!-- PDF export (FR-10) -->
+    <PackageReference Include="PDFsharp-MigraDoc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Embedded font so PDF export works cross-platform without relying on system fonts
+         (PDFsharp blocks default fonts on non-Windows). DejaVu Sans — see Fonts/DejaVu-LICENSE.txt. -->
+    <EmbeddedResource Include="Fonts\DejaVuSans.ttf" />
+    <None Include="Fonts\DejaVu-LICENSE.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Knowit.Umbraco.A11y.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The dependency-free rules engine (ARCHITECTURE.md §1). Bundled into this package
+         (see CopyProjectReferencesToPackage target below) rather than published separately. -->
+    <ProjectReference Include="..\Knowit.Umbraco.A11y.Core\Knowit.Umbraco.A11y.Core.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Bundle referenced-project output (Knowit.Umbraco.A11y.Core.dll) into lib/ in the NuGet,
+       so the single shipped package is self-contained. -->
+  <PropertyGroup>
+    <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>
+  </PropertyGroup>
+  <Target Name="CopyProjectReferencesToPackage" DependsOnTargets="ResolveReferences">
+    <ItemGroup>
+      <BuildOutputInPackage Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget','ProjectReference'))" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <!-- Don't include the client source folder in the NuGet build -->
+    <Content Remove="Client\**" />
+    <!-- Keep umbraco-package.json visible in the solution (built output goes to wwwroot) -->
+    <None Include="Client\public\umbraco-package.json" Pack="false" />
+    <!-- Ship the package README inside the NuGet -->
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+
+</Project>
